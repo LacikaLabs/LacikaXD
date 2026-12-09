@@ -4,7 +4,7 @@ include config/versions.mk
 
 XNU_SOURCE_DIR ?= ../src/xnu-12377.121.6
 
-.PHONY: help versions host-check check-scripts xnu-source-check
+.PHONY: help versions host-check check-scripts xnu-source-check kernel-config kernel-config-test
 
 help:
 	@printf '%s\n' "LacikaXD development targets:"
@@ -12,6 +12,8 @@ help:
 	@printf '%s\n' "  make host-check        Run the read-only host inventory"
 	@printf '%s\n' "  make check-scripts     Check shell and Python helper syntax"
 	@printf '%s\n' "  make xnu-source-check  Verify the external pinned XNU checkout"
+	@printf '%s\n' "  make kernel-config     Generate the hanoip research configuration"
+	@printf '%s\n' "  make kernel-config-test Run generator unit tests"
 	@printf '%s\n' "  XNU_SOURCE_DIR=PATH    Override the external XNU source path"
 
 versions:
@@ -27,8 +29,14 @@ host-check:
 
 check-scripts:
 	@sh -n tools/host-check.sh
-	@python3 -c 'import ast, pathlib; ast.parse(pathlib.Path("tools/xnu-source-check.py").read_text(encoding="utf-8"))'
+	@python3 -c 'import ast, pathlib; [ast.parse(pathlib.Path(p).read_text(encoding="utf-8")) for p in ("tools/xnu-source-check.py", "tools/kernel-config.py", "tests/test_kernel_config.py")]'
 	@printf '%s\n' "Shell and Python syntax checks passed."
 
 xnu-source-check:
 	@python3 tools/xnu-source-check.py --source "$(XNU_SOURCE_DIR)"
+
+kernel-config:
+	@python3 tools/kernel-config.py
+
+kernel-config-test:
+	@python3 -m unittest discover -s tests -p 'test_kernel_config.py' -v
