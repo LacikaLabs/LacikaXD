@@ -2,9 +2,24 @@
 
 **An independent Darwin/XNU research and development project by [LacikaLabs](https://github.com/LacikaLabs).**
 
-LacikaXD investigates whether components of Apple's open-source Darwin/XNU ecosystem can be studied and adapted for the **Motorola Moto G60** (`hanoip`). Darwin 27.2 and iOS 27.2 are exploratory targets; neither is running on the device.
+LacikaXD investigates whether components of Apple's open-source Darwin/XNU ecosystem can be studied and adapted for the **Motorola Moto G60** (`hanoip`). The project's selected research target is **iOS 26.5 / Darwin 25.5.0**, using Apple's public **XNU `xnu-12377.121.6`** tag as its source baseline.
 
-> **Current status: DEVELOPMENT — NOT BOOTED.** Initial repository tooling is being developed. There is no working Moto G60 port or verified device boot.
+> **Current status: DEVELOPMENT — NOT BOOTED.** Initial repository tooling and source-version configuration are being developed. There is no working Moto G60 port or verified device boot.
+
+## Selected version baseline
+
+| Item | Selection |
+|---|---|
+| iOS research target | 26.5 |
+| Darwin version | 25.5.0 |
+| Public XNU source baseline | `xnu-12377.121.6` |
+| XNU source tag | [Apple XNU tag](https://github.com/apple-oss-distributions/xnu/tree/xnu-12377.121.6) |
+| Target device | Motorola Moto G60 (`hanoip`) |
+| Project status | DEVELOPMENT — NOT BOOTED |
+
+The XNU tag is a public source baseline associated with the Darwin 25.5 / iOS 26.5 generation. It is not a complete iOS 26.5 source tree, and selecting it does not establish that it builds in this WSL environment or supports the Moto G60. The exact upstream tag and version mapping must remain traceable as development proceeds.
+
+The version values are maintained in [config/versions.mk](config/versions.mk).
 
 ## Project goals
 
@@ -30,13 +45,15 @@ LacikaXD investigates whether components of Apple's open-source Darwin/XNU ecosy
 | `tests/` | Reproducible checks and test notes |
 | `research/` | Compatibility investigations |
 | `docs/` | Project architecture and contribution documentation |
+| `config/` | Explicit project version and build configuration |
 
 ## Development quick start
 
-The first development helper checks the local environment without changing it:
+The initial development helpers check the local environment without changing it:
 
 ```sh
 make help
+make versions
 make check-scripts
 make host-check
 ```
@@ -71,7 +88,7 @@ Research completion does not mean implementation or device compatibility is comp
 - [x] Initial research documentation
 - [x] Add a read-only host environment checker
 - [x] Add basic Makefile targets for helper checks
-- [ ] Pin an exact upstream XNU source release and record its provenance
+- [x] Select and record a public XNU source baseline for the iOS 26.5 / Darwin 25.5.0 research target
 - [ ] Audit the selected release's build prerequisites and supported configurations
 - [ ] Establish a reproducible source workspace
 - [ ] Document a controlled QEMU research target
@@ -80,14 +97,17 @@ Research completion does not mean implementation or device compatibility is comp
 
 ## Important scope notes
 
-Darwin is not the same thing as a complete iOS installation. A genuine XNU kernel or Darwin userspace does not automatically provide Apple's proprietary iOS frameworks, services, applications, device firmware or signing infrastructure. iOS 27.2 support is a research question, not a promised deliverable.
+Darwin is not the same thing as a complete iOS installation. A genuine XNU kernel or Darwin userspace does not automatically provide Apple's proprietary iOS frameworks, services, applications, device firmware or signing infrastructure. **iOS 26.5 is the project's research target, not a promise of a complete iOS port.**
+
+The public XNU source baseline is not itself an iOS system image. No proprietary Apple system files are included in this repository.
 
 LacikaXD does not currently provide installation or flashing instructions. Do not treat experimental files as suitable for a physical device.
 
 ## Upstream references
 
 - [Apple Open Source](https://opensource.apple.com/)
-- [Apple XNU source](https://github.com/apple-oss-distributions/xnu)
+- [Apple XNU source repository](https://github.com/apple-oss-distributions/xnu)
+- [Selected XNU source tag: xnu-12377.121.6](https://github.com/apple-oss-distributions/xnu/tree/xnu-12377.121.6)
 - [Apple XNU build instructions](https://github.com/apple-oss-distributions/xnu/blob/main/README.md)
 - [HakiOS](https://github.com/HakiOS) — independent project used only as an architectural study reference.
 
