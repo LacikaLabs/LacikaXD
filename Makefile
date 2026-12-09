@@ -27,7 +27,7 @@ host-check:
 
 check-scripts:
 	@sh -n tools/host-check.sh
-	@python3 -m py_compile tools/xnu-source-check.py
+	@python3 -c 'import ast, pathlib; ast.parse(pathlib.Path("tools/xnu-source-check.py").read_text(encoding="utf-8"))'
 	@printf '%s\n' "Shell and Python syntax checks passed."
 
 xnu-source-check:
