@@ -5,8 +5,9 @@ include config/versions.mk
 XNU_SOURCE_DIR ?= ../src/xnu-12377.121.6
 CC ?= cc
 PLATFORM_TEST_BIN ?= /tmp/lacikaxd-hanoip-platform-test
+BOOT_INFO_TEST_BIN ?= /tmp/lacikaxd-hanoip-boot-info-test
 
-.PHONY: help versions host-check check-scripts xnu-source-check kernel-config kernel-config-test platform-test
+.PHONY: help versions host-check check-scripts xnu-source-check kernel-config kernel-config-test platform-test boot-info-test
 
 help:
 	@printf '%s\n' "LacikaXD development targets:"
@@ -51,3 +52,10 @@ platform-test:
 		-o "$(PLATFORM_TEST_BIN)"
 	@"$(PLATFORM_TEST_BIN)"
 	@printf '%s\n' "Hanoip platform descriptor tests passed."
+
+boot-info-test:
+	@$(CC) -std=c11 -Wall -Wextra -Werror -pedantic \\
+		-Iplatform/qualcomm/hanoip/boot \\
+		platform/qualcomm/hanoip/boot/boot_info.c tests/test_hanoip_boot_info.c \\
+		-o "$(BOOT_INFO_TEST_BIN)"
+	@"$(BOOT_INFO_TEST_BIN)"
