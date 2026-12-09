@@ -18,6 +18,7 @@ help:
 	@printf '%s\n' "  make kernel-config     Generate the hanoip research configuration"
 	@printf '%s\n' "  make kernel-config-test Run generator unit tests"
 	@printf '%s\n' "  make platform-test     Build and run the hanoip C metadata tests"
+	@printf '%s\n' "  make boot-info-test    Build and run the hanoip boot metadata tests"
 	@printf '%s\n' "  XNU_SOURCE_DIR=PATH    Override the external XNU source path"
 
 versions:
@@ -54,8 +55,8 @@ platform-test:
 	@printf '%s\n' "Hanoip platform descriptor tests passed."
 
 boot-info-test:
-	@$(CC) -std=c11 -Wall -Wextra -Werror -pedantic \\
-		-Iplatform/qualcomm/hanoip/boot \\
-		platform/qualcomm/hanoip/boot/boot_info.c tests/test_hanoip_boot_info.c \\
+	@$(CC) -std=c11 -Wall -Wextra -Werror -pedantic \
+		-Iplatform/qualcomm/hanoip/boot \
+		platform/qualcomm/hanoip/boot/boot_info.c tests/test_hanoip_boot_info.c \
 		-o "$(BOOT_INFO_TEST_BIN)"
 	@"$(BOOT_INFO_TEST_BIN)"
