@@ -2,13 +2,17 @@ SHELL := /bin/sh
 
 include config/versions.mk
 
-.PHONY: help versions host-check check-scripts
+XNU_SOURCE_DIR ?= ../src/xnu-12377.121.6
+
+.PHONY: help versions host-check check-scripts xnu-source-check
 
 help:
 	@printf '%s\n' "LacikaXD development targets:"
-	@printf '%s\n' "  make versions      Show pinned project version configuration"
-	@printf '%s\n' "  make host-check    Run the read-only host inventory"
-	@printf '%s\n' "  make check-scripts Check shell script syntax"
+	@printf '%s\n' "  make versions          Show pinned project version configuration"
+	@printf '%s\n' "  make host-check        Run the read-only host inventory"
+	@printf '%s\n' "  make check-scripts     Check shell and Python helper syntax"
+	@printf '%s\n' "  make xnu-source-check  Verify the external pinned XNU checkout"
+	@printf '%s\n' "  XNU_SOURCE_DIR=PATH    Override the external XNU source path"
 
 versions:
 	@printf '%s\n' "LacikaXD version configuration:"
@@ -23,4 +27,8 @@ host-check:
 
 check-scripts:
 	@sh -n tools/host-check.sh
-	@printf '%s\n' "Shell syntax checks passed."
+	@python3 -m py_compile tools/xnu-source-check.py
+	@printf '%s\n' "Shell and Python syntax checks passed."
+
+xnu-source-check:
+	@python3 tools/xnu-source-check.py --source "$(XNU_SOURCE_DIR)"
