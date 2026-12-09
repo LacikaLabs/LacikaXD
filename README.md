@@ -4,7 +4,7 @@
 
 LacikaXD investigates whether components of Apple's open-source Darwin/XNU ecosystem can be studied and adapted for the **Motorola Moto G60** (`hanoip`). The project's selected research target is **iOS 26.5 / Darwin 25.5.0**, using Apple's public **XNU `xnu-12377.121.6`** tag as its source baseline.
 
-> **Current status: DEVELOPMENT — NOT BOOTED.** The project has a pinned upstream XNU manifest, a read-only source checker, and an initial validated kernel research configuration generator. No working Moto G60 port or verified device boot exists.
+> **Current status: DEVELOPMENT — NOT BOOTED.** The project has a pinned upstream XNU manifest, a read-only source checker, a validated kernel research configuration generator, and an initial standalone Qualcomm hanoip platform descriptor with host tests. No working Moto G60 port or verified device boot exists.
 
 ## Selected version baseline
 
@@ -25,6 +25,7 @@ The XNU tag is a public source baseline associated with the Darwin 25.5 / iOS 26
 |---|---|
 | `boot/` | Boot-chain and loader research |
 | `xnu/` | Upstream manifest, patch policy and original XNU changes |
+| `platform/qualcomm/hanoip/` | Initial standalone Qualcomm target descriptor |
 | `darwin/` | Darwin userspace research |
 | `ios/` | iOS compatibility notes; no proprietary system files |
 | `devices/hanoip/` | Moto G60 device research |
@@ -49,11 +50,12 @@ make host-check
 make xnu-source-check
 make kernel-config
 make kernel-config-test
+make platform-test
 ```
 
-The XNU source check verifies the identity of the external upstream checkout. The kernel configuration generator validates a LacikaXD research profile and emits JSON metadata. Neither builds XNU or validates the phone target.
+The XNU source check verifies the identity of the external upstream checkout. The kernel configuration generator validates a LacikaXD research profile and emits JSON metadata. The hanoip platform component is currently a standalone C descriptor; its host test validates metadata only. These tools do not build XNU or validate the phone target.
 
-Read [tools/README.md](tools/README.md) and [xnu/README.md](xnu/README.md) for details.
+Read [platform/qualcomm/hanoip/README.md](platform/qualcomm/hanoip/README.md), [tools/README.md](tools/README.md), and [xnu/README.md](xnu/README.md) for details.
 
 ## Development principles
 
@@ -74,17 +76,21 @@ Read [tools/README.md](tools/README.md) and [xnu/README.md](xnu/README.md) for d
 - [x] Initial hanoip kernel research profile
 - [x] Validated kernel research configuration generator
 - [x] Unit tests for configuration generation and validation
-- [ ] Run and verify the new generator and tests in WSL
+- [x] Run and verify the generator and tests in WSL
+- [x] Initial standalone Qualcomm hanoip platform descriptor
+- [x] Host tests for platform descriptor metadata
 - [ ] Trace potential XNU build options to the pinned source
 - [ ] Audit build prerequisites and establish a supported XNU build environment
-- [ ] Develop isolated ARM64 platform components and tests
+- [ ] Implement and validate ARM64 platform initialization interfaces
 - [ ] Reassess Moto G60 feasibility using implementation evidence
 
 ## Important scope notes
 
 Darwin is not the same thing as a complete iOS installation. A genuine XNU kernel or Darwin userspace does not automatically provide Apple's proprietary iOS frameworks, services, applications, device firmware or signing infrastructure. **iOS 26.5 is the project's research target, not a promise of a complete iOS port.**
 
-The public XNU source baseline is not itself an iOS system image. No proprietary Apple system files are included in this repository.
+The public XNU source baseline is not itself an iOS system image. No proprietary Apple system files are included in the repository.
+
+The initial hanoip C component is not yet included in Apple's XNU build. It defines target metadata only; it does not initialize hardware, implement a Platform Expert, or provide a boot path.
 
 LacikaXD does not currently provide installation or flashing instructions. Do not treat experimental files as suitable for a physical device.
 
