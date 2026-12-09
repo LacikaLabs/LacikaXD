@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "profile_id": "hanoip-arm64-research",
+  "description": "Research-only ARM64 profile for the Motorola Moto G60.",
+  "target": {
+    "manufacturer": "Motorola",
+    "model": "Moto G60",
+    "codename": "hanoip",
+    "soc_vendor": "Qualcomm",
+    "soc": "SM7150-AC",
+    "gpu": "Adreno 618",
+    "architecture": "arm64"
+  },
+  "upstream": {
+    "manifest": "../xnu/upstream.json",
+    "expected_tag": "xnu-12377.121.6"
+  },
+  "platform": {
+    "boot_state": "not_implemented",
+    "platform_expert": "research",
+    "device_tree_integration": "research",
+    "interrupt_controller": "not_implemented",
+    "timer_support": "not_implemented",
+    "memory_map": "not_implemented"
+  },
+  "components": [
+    {
+      "name": "qualcomm-platform",
+      "status": "research",
+      "evidence": "Hardware identification only; no XNU platform implementation is verified."
+    },
+    {
+      "name": "adreno-618",
+      "status": "research",
+      "evidence": "GPU identified from device specifications; no XNU graphics driver is implemented."
+    },
+    {
+      "name": "storage",
+      "status": "not_implemented",
+      "evidence": "No XNU storage driver or boot integration is verified."
+    },
+    {
+      "name": "wifi",
+      "status": "research",
+      "evidence": "Separate research exists; no XNU Wi-Fi driver is integrated."
+    },
+    {
+      "name": "audio",
+      "status": "not_implemented",
+      "evidence": "No XNU audio driver is integrated."
+    },
+    {
+      "name": "display",
+      "status": "not_implemented",
+      "evidence": "No XNU display driver is integrated."
+    }
+  ],
+  "xnu_build_options": [],
+  "notes": [
+    "This profile is a LacikaXD research manifest, not an Apple XNU configuration file.",
+    "No XNU build options are emitted until each option is traced to the pinned source and validated.",
+    "ARM64 architecture selection does not establish Moto G60 platform compatibility."
+  ]
+}
