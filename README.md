@@ -1,10 +1,10 @@
 # LacikaXD
 
-**An independent Darwin/XNU research project by [LacikaLabs](https://github.com/LacikaLabs).**
+**An independent Darwin/XNU research and development project by [LacikaLabs](https://github.com/LacikaLabs).**
 
-LacikaXD investigates whether components of Apple's open-source Darwin/XNU ecosystem can be studied and adapted for the **Motorola Moto G60** (`hanoip`). The long-term research targets are Darwin 27.2 and iOS 27.2 compatibility; neither target is currently running on the device.
+LacikaXD investigates whether components of Apple's open-source Darwin/XNU ecosystem can be studied and adapted for the **Motorola Moto G60** (`hanoip`). Darwin 27.2 and iOS 27.2 are exploratory targets; neither is running on the device.
 
-> **Current status: RESEARCH — NOT BOOTED.** This repository contains project documentation and research scaffolding, not a working phone port.
+> **Current status: DEVELOPMENT — NOT BOOTED.** Initial repository tooling is being developed. There is no working Moto G60 port or verified device boot.
 
 ## Project goals
 
@@ -31,6 +31,20 @@ LacikaXD investigates whether components of Apple's open-source Darwin/XNU ecosy
 | `research/` | Compatibility investigations |
 | `docs/` | Project architecture and contribution documentation |
 
+## Development quick start
+
+The first development helper checks the local environment without changing it:
+
+```sh
+make help
+make check-scripts
+make host-check
+```
+
+The host check looks for basic research tools (Git, Make, Clang, and Python 3), reports the environment and disk space, and displays Git status. It does **not** build XNU or validate the phone target.
+
+Read [tools/README.md](tools/README.md) before adding or running project helper scripts.
+
 ## Development principles
 
 1. **Evidence first:** a feature is not marked working without a reproducible test.
@@ -38,16 +52,31 @@ LacikaXD investigates whether components of Apple's open-source Darwin/XNU ecosy
 3. **Respect upstream licenses:** preserve notices and license terms for all third-party code.
 4. **No proprietary firmware in Git:** Apple firmware, iOS system images, signing material and other restricted files are not included.
 5. **Original implementation:** HakiOS and other projects may be studied as architectural references; their code is not copied without permission and license review.
+6. **Safe iteration:** initial development helpers are read-only; phone boot configuration is not changed as part of routine research.
 
-## Current milestones
+## Research completed
 
-- [ ] Review upstream Darwin/XNU source and licensing
-- [ ] Establish a reproducible host development environment
+The initial eight-topic research programme has been documented under [research/](research/), including:
+- Moto G60 hardware inventory;
+- XNU and ARM64 architecture;
+- XNU startup sequence and Platform Expert concepts;
+- Qualcomm hardware and driver compatibility;
+- Darwin userspace architecture;
+- build requirements and feasibility review.
+
+Research completion does not mean implementation or device compatibility is complete.
+
+## Current development milestones
+
+- [x] Initial research documentation
+- [x] Add a read-only host environment checker
+- [x] Add basic Makefile targets for helper checks
+- [ ] Pin an exact upstream XNU source release and record its provenance
+- [ ] Audit the selected release's build prerequisites and supported configurations
+- [ ] Establish a reproducible source workspace
 - [ ] Document a controlled QEMU research target
-- [ ] Inventory Moto G60 hardware and existing Android device information
-- [ ] Assess boot-chain and kernel compatibility
-- [ ] Investigate userspace requirements
-- [ ] Evaluate each driver independently
+- [ ] Develop and test isolated, non-device-specific components
+- [ ] Reassess hanoip platform feasibility using implementation evidence
 
 ## Important scope notes
 
@@ -59,6 +88,7 @@ LacikaXD does not currently provide installation or flashing instructions. Do no
 
 - [Apple Open Source](https://opensource.apple.com/)
 - [Apple XNU source](https://github.com/apple-oss-distributions/xnu)
+- [Apple XNU build instructions](https://github.com/apple-oss-distributions/xnu/blob/main/README.md)
 - [HakiOS](https://github.com/HakiOS) — independent project used only as an architectural study reference.
 
 ## Disclaimer
