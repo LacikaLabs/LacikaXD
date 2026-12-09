@@ -3,8 +3,10 @@ SHELL := /bin/sh
 include config/versions.mk
 
 XNU_SOURCE_DIR ?= ../src/xnu-12377.121.6
+CC ?= cc
+PLATFORM_TEST_BIN ?= /tmp/lacikaxd-hanoip-platform-test
 
-.PHONY: help versions host-check check-scripts xnu-source-check kernel-config kernel-config-test
+.PHONY: help versions host-check check-scripts xnu-source-check kernel-config kernel-config-test platform-test
 
 help:
 	@printf '%s\n' "LacikaXD development targets:"
@@ -14,6 +16,7 @@ help:
 	@printf '%s\n' "  make xnu-source-check  Verify the external pinned XNU checkout"
 	@printf '%s\n' "  make kernel-config     Generate the hanoip research configuration"
 	@printf '%s\n' "  make kernel-config-test Run generator unit tests"
+	@printf '%s\n' "  make platform-test     Build and run the hanoip C metadata tests"
 	@printf '%s\n' "  XNU_SOURCE_DIR=PATH    Override the external XNU source path"
 
 versions:
@@ -40,3 +43,11 @@ kernel-config:
 
 kernel-config-test:
 	@python3 -m unittest discover -s tests -p 'test_kernel_config.py' -v
+
+platform-test:
+	@$(CC) -std=c11 -Wall -Wextra -Werror -pedantic \
+		-Iplatform/qualcomm/hanoip \
+		platform/qualcomm/hanoip/platform.c tests/test_hanoip_platform.c \
+		-o "$(PLATFORM_TEST_BIN)"
+	@"$(PLATFORM_TEST_BIN)"
+	@printf '%s\n' "Hanoip platform descriptor tests passed."
