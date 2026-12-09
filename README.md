@@ -4,7 +4,7 @@
 
 LacikaXD investigates whether components of Apple's open-source Darwin/XNU ecosystem can be studied and adapted for the **Motorola Moto G60** (`hanoip`). The project's selected research target is **iOS 26.5 / Darwin 25.5.0**, using Apple's public **XNU `xnu-12377.121.6`** tag as its source baseline.
 
-> **Current status: DEVELOPMENT — NOT BOOTED.** Initial repository tooling and source-version configuration are being developed. There is no working Moto G60 port or verified device boot.
+> **Current status: DEVELOPMENT — NOT BOOTED.** The project now has a pinned upstream XNU manifest and a read-only checker for an external source checkout. No working Moto G60 port or verified device boot exists.
 
 ## Selected version baseline
 
@@ -13,17 +13,18 @@ LacikaXD investigates whether components of Apple's open-source Darwin/XNU ecosy
 | iOS research target | 26.5 |
 | Darwin version | 25.5.0 |
 | Public XNU source baseline | `xnu-12377.121.6` |
-| XNU source tag | [Apple XNU tag](https://github.com/apple-oss-distributions/xnu/tree/xnu-12377.121.6) |
+| XNU source commit | `ac9718fb1af618d5ce8678d0dc6e8a58f252216f` |
 | Target device | Motorola Moto G60 (`hanoip`) |
 | Project status | DEVELOPMENT — NOT BOOTED |
 
 The XNU tag is a public source baseline associated with the Darwin 25.5 / iOS 26.5 generation. It is not a complete iOS 26.5 source tree, and selecting it does not establish that it builds in this WSL environment or supports the Moto G60. The exact upstream tag and version mapping must remain traceable as development proceeds.
 
-The version values are maintained in [config/versions.mk](config/versions.mk).
+The version values are maintained in [config/versions.mk](config/versions.mk). The upstream source identity is maintained in [xnu/upstream.json](xnu/upstream.json).
 
 ## Project goals
 
 - Study Apple's published XNU and Darwin source under their original licenses.
+- Maintain a traceable upstream source baseline and a separate, reviewable patch series.
 - Understand boot architecture and loader requirements.
 - Document Moto G60 hardware and compatibility constraints.
 - Investigate a Darwin userspace in a controlled virtual environment.
@@ -35,7 +36,7 @@ The version values are maintained in [config/versions.mk](config/versions.mk).
 | Path | Purpose |
 |---|---|
 | `boot/` | Boot-chain and loader research |
-| `xnu/` | XNU source references, configuration notes and original patches |
+| `xnu/` | Upstream manifest, patch policy and original XNU changes |
 | `darwin/` | Darwin userspace research |
 | `ios/` | iOS compatibility notes; no proprietary system files |
 | `devices/hanoip/` | Moto G60 device research |
@@ -56,11 +57,12 @@ make help
 make versions
 make check-scripts
 make host-check
+make xnu-source-check
 ```
 
-The host check looks for basic research tools (Git, Make, Clang, and Python 3), reports the environment and disk space, and displays Git status. It does **not** build XNU or validate the phone target.
+The host check inventories basic research tools. The XNU source check verifies the identity of the external upstream checkout. Neither builds XNU or validates the phone target.
 
-Read [tools/README.md](tools/README.md) before adding or running project helper scripts.
+Read [tools/README.md](tools/README.md) and [xnu/README.md](xnu/README.md) before adding or running project helper scripts.
 
 ## Development principles
 
@@ -71,26 +73,19 @@ Read [tools/README.md](tools/README.md) before adding or running project helper 
 5. **Original implementation:** HakiOS and other projects may be studied as architectural references; their code is not copied without permission and license review.
 6. **Safe iteration:** initial development helpers are read-only; phone boot configuration is not changed as part of routine research.
 
-## Research completed
-
-The initial eight-topic research programme has been documented under [research/](research/), including:
-- Moto G60 hardware inventory;
-- XNU and ARM64 architecture;
-- XNU startup sequence and Platform Expert concepts;
-- Qualcomm hardware and driver compatibility;
-- Darwin userspace architecture;
-- build requirements and feasibility review.
-
-Research completion does not mean implementation or device compatibility is complete.
-
 ## Current development milestones
 
 - [x] Initial research documentation
 - [x] Add a read-only host environment checker
 - [x] Add basic Makefile targets for helper checks
-- [x] Select and record a public XNU source baseline for the iOS 26.5 / Darwin 25.5.0 research target
+- [x] Select and record a public XNU source baseline
+- [x] Add a machine-readable upstream XNU manifest
+- [x] Add a read-only source identity checker
+- [x] Document the original-patch integration policy
+- [ ] Run and verify the source checker in the WSL checkout
+- [ ] Design the kernel configuration schema and generator
 - [ ] Audit the selected release's build prerequisites and supported configurations
-- [ ] Establish a reproducible source workspace
+- [ ] Establish a reproducible supported XNU build environment
 - [ ] Document a controlled QEMU research target
 - [ ] Develop and test isolated, non-device-specific components
 - [ ] Reassess hanoip platform feasibility using implementation evidence
